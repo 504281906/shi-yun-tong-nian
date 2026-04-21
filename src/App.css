@@ -1,0 +1,656 @@
+/* 诗韵童年 - 新中式水墨童趣风格 */
+
+:root {
+  --bg-color: #F7F4F0;
+  --primary: #4A7C59;
+  --secondary: #C9A86C;
+  --accent: #C54B4B;
+  --text-primary: #2D2D2D;
+  --text-secondary: #6B6B6B;
+  --success: #7CB342;
+  --gold: #F5B041;
+  --card-bg: #FFFFFF;
+  --border: #E8E4DF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 70px;
+}
+
+/* ========== 通用页面布局 ========== */
+.page {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 12px;
+}
+
+/* ========== 首页 ========== */
+.app-header {
+  text-align: center;
+  padding: 24px 0;
+  background: linear-gradient(135deg, var(--primary) 0%, #6B9B7A 100%);
+  border-radius: 0 0 24px 24px;
+  margin: -16px -16px 16px -16px;
+}
+
+.app-title {
+  font-size: 28px;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.app-subtitle {
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* 导航标签 */
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 6px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.nav-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+}
+
+.nav-tab.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* 统计卡片 */
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 区块标题 */
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  padding-left: 8px;
+  border-left: 4px solid var(--primary);
+}
+
+/* 古诗卡片网格 */
+.poem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.poem-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.poem-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.poem-card.learned {
+  border-color: var(--success);
+  background: linear-gradient(135deg, #f8fff8 0%, white 100%);
+}
+
+.poem-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.poem-badge {
+  font-size: 20px;
+}
+
+.learned-badge {
+  font-size: 10px;
+  background: var(--success);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.poem-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.poem-author {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.poem-preview {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 星星评分 */
+.star-rating {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  color: #DDD;
+  font-size: 12px;
+}
+
+.star.filled {
+  color: var(--gold);
+}
+
+/* 主题卡片 */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.theme-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+}
+
+.theme-card:hover {
+  border-color: var(--primary);
+  background: #f8fff8;
+}
+
+.theme-icon {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.theme-name {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* ========== 年级选择器 ========== */
+.grade-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.grade-btn {
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-secondary);
+}
+
+.grade-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ========== 主题内容 ========== */
+.theme-section {
+  margin-bottom: 24px;
+}
+
+.theme-section-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.theme-list .poem-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+/* ========== 古诗详情页 ========== */
+.poem-page {
+  max-width: 100%;
+}
+
+.poem-container {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.poem-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.poem-badge-large {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.poem-title-large {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.poem-author-large {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.poem-content-box {
+  background: linear-gradient(135deg, #f8f6f3 0%, #fff 100%);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.poem-line {
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text-primary);
+  font-family: "KaiTi", "STKaiti", serif;
+}
+
+.poem-info {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f8f8f8;
+  border-radius: 12px;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.translate-btn, .learn-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+
+.translate-btn {
+  background: #f0f0f0;
+  color: var(--text-primary);
+}
+
+.translate-btn:hover {
+  background: #e8e8e8;
+}
+
+.learn-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, #6B9B7A 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.learn-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 124, 89, 0.3);
+}
+
+.translation-box {
+  background: #fffbf0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--secondary);
+}
+
+.translation-box h3 {
+  font-size: 14px;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+
+.translation-box p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+/* 测验区域 */
+.quiz-section {
+  background: #f8f8f8;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.quiz-section h3 {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-option {
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-option.selected {
+  border-color: var(--primary);
+  background: #f0fff0;
+}
+
+.quiz-option.correct {
+  border-color: var(--success);
+  background: #e8f5e8;
+}
+
+.quiz-result {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.learned-banner {
+  text-align: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #e8f5e8 0%, #fff 100%);
+  border-radius: 12px;
+  color: var(--success);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ========== 成就页面 ========== */
+.achievement-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.achievement-header h1 {
+  font-size: 22px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.achievement-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.achievement-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.achievement-card.locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.achievement-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.achievement-card h4 {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.achievement-card p {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.unlocked-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 9px;
+  background: var(--success);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.progress-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.progress-section h3 {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #e8e8e8;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #6B9B7A 100%);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ========== 底部导航 ========== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 20px 20px;
+  background: white;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.nav-icon {
+  font-size: 22px;
+}
+
+.nav-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.nav-item.active .nav-text {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-item.active {
+  background: #f0fff0;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 24px;
+  }
+  
+  .poem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .theme-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grade-selector {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .achievement-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
